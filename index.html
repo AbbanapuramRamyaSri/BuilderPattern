@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Builder (Builder Pattern)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff3e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #d35400;
+            text-align: center;
+        }
+        button {
+            background-color: #e67e22;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #d35400;
+        }
+        #pizza-result {
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: green;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border: 2px dashed #27ae60;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>🍕 Pizza Builder (Builder Pattern)</h1>
+    <p>Click the button below to build a custom pizza step by step using the Builder Pattern.</p>
+    <button onclick="buildPizza()">Build Pizza</button>
+
+    <div id="pizza-result">Your pizza will appear here...</div>
+
+    <script>
+        class Pizza {
+            constructor(size, crust, cheese, toppings, extras) {
+                this.size = size;
+                this.crust = crust;
+                this.cheese = cheese;
+                this.toppings = toppings;
+                this.extras = extras;
+            }
+
+            describe() {
+                return `🍕 Your Pizza: ${this.size} ${this.crust} crust with ${this.cheese}<br>
+                <strong>Toppings:</strong> ${this.toppings.join(", ")}<br>
+                <strong>Extras:</strong> ${this.extras.join(", ")}`;
+            }
+        }
+
+        class PizzaBuilder {
+            constructor() {
+                this.size = "Medium";
+                this.crust = "Thin";
+                this.cheese = "Mozzarella";
+                this.toppings = [];
+                this.extras = [];
+            }
+
+            setSize(size) { this.size = size; return this; }
+            setCrust(crust) { this.crust = crust; return this; }
+            setCheese(cheese) { this.cheese = cheese; return this; }
+            addTopping(topping) { this.toppings.push(topping); return this; }
+            addExtra(extra) { this.extras.push(extra); return this; }
+
+            build() {
+                return new Pizza(this.size, this.crust, this.cheese, this.toppings, this.extras);
+            }
+        }
+
+        function buildPizza() {
+            const builder = new PizzaBuilder();
+            const pizza = builder
+                .setSize("Large")
+                .setCrust("Cheese Burst")
+                .setCheese("Cheddar")
+                .addTopping("Olives")
+                .addTopping("Jalapenos")
+                .addExtra("Extra Cheese")
+                .addExtra("Garlic Dip")
+                .build();
+
+            console.log(pizza);
+            document.getElementById("pizza-result").innerHTML = pizza.describe();
+        }
+    </script>
+</body>
+</html>
